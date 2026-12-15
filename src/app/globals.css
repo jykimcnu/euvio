@@ -18,6 +18,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* 큰 화면에서 글씨와 레이아웃이 함께 커지도록 기준 글꼴 크기를 화면 폭에 맞춥니다. */
+  font-size: clamp(16px, 1vw, 24px);
 }
 
 body {

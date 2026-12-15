@@ -46,19 +46,22 @@ export default function Vision() {
       <div className="mx-auto max-w-6xl">
         <motion.div
           {...fadeInUp}
-          className="mb-8 grid gap-8 sm:gap-10 lg:mb-16 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-12"
+          className="mb-8 grid gap-8 sm:gap-10 lg:mb-16 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-12"
         >
-          <div className="flex items-start justify-center lg:justify-start">
-            <div className="relative h-20 w-40 overflow-hidden rounded-[1.25rem] border border-slate-200/70 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.08)] sm:h-24 sm:w-52 sm:rounded-[1.75rem]">
-              <div className="absolute inset-0 flex items-center justify-center bg-white px-2 py-1.5">
-                <img
-                  src="/images/euvio-logo-biotech.png"
-                  alt="EuVio Biotech Logo"
-                  className="max-h-full max-w-full object-contain"
-                />
+          <div className="flex flex-row items-start justify-center gap-4 lg:flex-col lg:justify-start">
+            {[
+              { src: "/images/euvio-logo-biotech.png", alt: "EuVio Biotech Logo" },
+              { src: "/images/euvio-logo-healthcare.svg?v=12", alt: "EuVio HealthCare Logo" },
+            ].map((logo) => (
+              <div
+                key={logo.alt}
+                className="relative h-20 w-40 overflow-hidden rounded-[1.25rem] border border-slate-200/70 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.08)] sm:h-24 sm:w-52 sm:rounded-[1.75rem] lg:h-28 lg:w-64"
+              >
+                <div className="absolute inset-0 flex items-center justify-center bg-white px-2 py-1.5">
+                  <img src={logo.src} alt={logo.alt} className="max-h-full max-w-full object-contain" />
+                </div>
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand/10 via-transparent to-[#f4d5dc]/25" />
-            </div>
+            ))}
           </div>
 
           <div className="space-y-5 sm:space-y-6 text-center lg:text-left">

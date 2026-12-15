@@ -24,13 +24,13 @@ export default function Navbar() {
               <div className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 leading-none">
                 EuVio Inc.
               </div>
-              <div className="mt-1 text-sm sm:text-base md:text-xl lg:text-2xl text-slate-700 font-semibold leading-snug">
+              <div className="mt-1 whitespace-nowrap text-sm sm:text-base md:text-xl xl:text-2xl text-slate-700 font-semibold leading-snug">
                 {t.nav.tagline}
               </div>
             </div>
 
             <div className="flex items-center gap-3 md:gap-4">
-              <div className="hidden md:flex items-center gap-6 lg:gap-8 font-semibold text-lg lg:text-2xl text-slate-800">
+              <div className="hidden lg:flex items-center whitespace-nowrap gap-5 xl:gap-7 font-semibold text-lg xl:text-2xl text-slate-800">
                 <a href="#hero" className="hover:text-brand transition-colors">
                   {t.nav.home}
                 </a>
@@ -40,6 +40,9 @@ export default function Navbar() {
                 <a href="#technology" className="hover:text-brand transition-colors">
                   {t.nav.technology}
                 </a>
+                <a href="#pipeline" className="hover:text-brand transition-colors">
+                  {t.nav.pipeline}
+                </a>
                 <a href="#leadership" className="hover:text-brand transition-colors">
                   {t.nav.leadership}
                 </a>
@@ -47,7 +50,7 @@ export default function Navbar() {
 
               <button
                 onClick={toggleLang}
-                className="hidden md:flex items-center rounded-full border border-brand/15 bg-brand/6 px-3.5 py-2 font-bold text-brand shadow-sm transition-all hover:bg-brand hover:text-white hover:shadow-[0_10px_24px_rgba(47,107,255,0.24)]"
+                className="hidden lg:flex items-center whitespace-nowrap rounded-full border border-brand/15 bg-brand/6 px-3.5 py-2 font-bold text-brand shadow-sm transition-all hover:bg-brand hover:text-white hover:shadow-[0_10px_24px_rgba(47,107,255,0.24)]"
               >
                 {lang === "en" ? "한글 (KR)" : "English (EN)"}
               </button>
@@ -55,7 +58,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="md:hidden inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm"
+                className="lg:hidden inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm"
                 aria-label="Toggle menu"
                 aria-expanded={menuOpen}
               >
@@ -65,7 +68,7 @@ export default function Navbar() {
           </div>
 
           {menuOpen && (
-            <div className="md:hidden mt-3 rounded-2xl border border-sky-100 bg-white/95 p-4 shadow-lg">
+            <div className="lg:hidden mt-3 rounded-2xl border border-sky-100 bg-white/95 p-4 shadow-lg">
               <div className="flex flex-col gap-4 font-semibold text-base text-slate-800">
                 <a
                   href="#hero"
@@ -87,6 +90,13 @@ export default function Navbar() {
                   className="hover:text-brand transition-colors"
                 >
                   {t.nav.technology}
+                </a>
+                <a
+                  href="#pipeline"
+                  onClick={closeMenu}
+                  className="hover:text-brand transition-colors"
+                >
+                  {t.nav.pipeline}
                 </a>
                 <a
                   href="#leadership"

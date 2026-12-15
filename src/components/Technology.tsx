@@ -37,10 +37,19 @@ function CountUpValue({
       ? displayValue.toFixed(decimals)
       : Math.round(displayValue).toLocaleString("en-US");
 
+  const finalValue =
+    decimals > 0 ? value.toFixed(decimals) : value.toLocaleString("en-US");
+
   return (
     <span ref={ref}>
-      {formattedValue}
-      {suffix}
+      <span className="sr-only">
+        {finalValue}
+        {suffix}
+      </span>
+      <span aria-hidden="true">
+        {formattedValue}
+        {suffix}
+      </span>
     </span>
   );
 }
@@ -170,24 +179,12 @@ export default function Technology() {
                       <CountUpValue
                         value={metric.value}
                         suffix={metric.suffix}
+                        decimals={metric.decimals}
                       />
                     </div>
                     <p className="mt-3 text-sm leading-6 text-slate-100 sm:text-base sm:leading-7">
                       {metric.label}
                     </p>
-                    <div className="mt-4 h-2 overflow-hidden rounded-full bg-sky-950/60 sm:mt-5">
-                      <motion.div
-                        className="h-full rounded-full bg-gradient-to-r from-cyan-300 via-brand to-blue-500"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: metric.barWidth }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{
-                          duration: 1,
-                          delay: 0.15 + index * 0.12,
-                          ease: "easeOut",
-                        }}
-                      />
-                    </div>
                   </motion.div>
                 )
               )}
@@ -216,9 +213,9 @@ export default function Technology() {
           >
             <div className="w-full max-w-[10rem] rounded-[1.25rem] shadow-[0_22px_56px_rgba(98,129,176,0.16)] sm:max-w-[11rem] md:max-w-[13rem] lg:max-w-[14rem]">
               <img
-                src="/images/euvio-logo-healthcare.svg?v=12"
-                alt="EuVio HealthCare Logo"
-                className="h-auto w-full object-contain"
+                src="/images/euvio-logo-biotech.png"
+                alt="EuVio Biotech Logo"
+                className="h-auto w-full rounded-[1.25rem] bg-white object-contain p-2"
               />
             </div>
 
@@ -230,6 +227,44 @@ export default function Technology() {
                 {t.technology.subtitle}
               </h3>
             </div>
+          </motion.div>
+
+          <motion.div
+            {...fadeInUp}
+            id="akkermansia"
+            className="mb-10 rounded-[1.5rem] border border-sky-100 bg-white/90 p-6 shadow-[0_14px_30px_rgba(15,23,42,0.05)] sm:rounded-[2rem] sm:p-8 md:mb-12 md:p-10"
+          >
+            <div className="text-base font-bold uppercase tracking-[0.18em] text-[#2f63e6] sm:text-lg md:text-xl">
+              {t.akkermansia.eyebrow}
+            </div>
+            <h3 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+              {t.akkermansia.title}
+            </h3>
+            <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8">
+              {t.akkermansia.facts.map((fact) => (
+                <div key={fact.title} className="border-t-2 border-brand/30 pt-4">
+                  <h4 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                    {fact.title}
+                  </h4>
+                  <p className="mt-2 text-lg leading-8 text-slate-700 sm:text-xl sm:leading-9">
+                    {fact.body}
+                  </p>
+                  {fact.href && (
+                    <a
+                      href={fact.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block text-base text-brand hover:underline"
+                    >
+                      {fact.source}
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 rounded-2xl bg-[#f1f6ff] p-5 text-lg font-medium leading-8 text-slate-800 sm:p-6 sm:text-xl sm:leading-9">
+              {t.akkermansia.closing}
+            </p>
           </motion.div>
 
           <motion.div
@@ -247,16 +282,7 @@ export default function Technology() {
                 </div>
 
                 <p className="max-w-[16rem] text-base leading-7 text-slate-100">
-                  {isKorean ? (
-                    "장에서 시작된 신호가 장-뇌 축을 따라 전달"
-                  ) : (
-                    <>
-                      <span className="block">Signals begin in the gut</span>
-                      <span className="block">
-                        and travel through the axis.
-                      </span>
-                    </>
-                  )}
+                  {t.technology.diagramGut}
                 </p>
               </div>
 
@@ -306,9 +332,7 @@ export default function Technology() {
                 </div>
 
                 <p className="max-w-[16rem] text-base leading-7 text-slate-100">
-                  {isKorean
-                    ? "뇌 신경세포 회복과 정신건강 회복"
-                    : "Neuronal recovery and mental wellness restoration."}
+                  {t.technology.diagramBrain}
                 </p>
               </div>
             </div>
@@ -324,16 +348,7 @@ export default function Technology() {
                 </div>
 
                 <p className="text-left text-[1.18rem] leading-[1.55] text-slate-100">
-                  {isKorean ? (
-                    "장에서 시작된 신호가 장-뇌 축을 따라 전달"
-                  ) : (
-                    <>
-                      <span className="block">Signals begin in the gut</span>
-                      <span className="block">
-                        and travel through the axis.
-                      </span>
-                    </>
-                  )}
+                  {t.technology.diagramGut}
                 </p>
               </div>
 
@@ -401,9 +416,7 @@ export default function Technology() {
                 </div>
 
                 <p className="max-w-xs text-right text-[1.18rem] leading-[1.55] text-slate-100">
-                  {isKorean
-                    ? "뇌 신경세포 회복과 정신건강 회복"
-                    : "Neuronal recovery and mental wellness restoration."}
+                  {t.technology.diagramBrain}
                 </p>
               </div>
             </div>
@@ -459,6 +472,48 @@ export default function Technology() {
               </p>
             </motion.div>
           </div>
+
+          <motion.div
+            {...fadeInUp}
+            className="mt-10 rounded-[1.5rem] border border-sky-100 bg-white/90 p-6 shadow-[0_14px_30px_rgba(15,23,42,0.05)] sm:rounded-[2rem] sm:p-8 md:mt-12 md:p-10"
+          >
+            <h3 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
+              {t.technology.pubsTitle}
+            </h3>
+            <ul className="mt-6 divide-y divide-sky-100">
+              {t.technology.publications.map((pub) => (
+                <li key={pub.title} className="py-5">
+                  <div className="flex flex-wrap items-center gap-2 text-base font-semibold text-brand sm:text-lg md:text-xl">
+                    <span>
+                      {pub.journal} ({pub.year})
+                    </span>
+                    {pub.status && (
+                      <span className="rounded-full bg-brand/10 px-3 py-1 text-sm sm:text-base">
+                        {pub.status}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 text-lg font-semibold leading-8 text-slate-900 sm:text-xl md:text-2xl md:leading-9">
+                    {pub.title}
+                  </p>
+                  {pub.doi && (
+                    <a
+                      href={`https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-block text-base text-brand hover:underline sm:text-lg"
+                    >
+                      {t.technology.doiLabel}: doi:{pub.doi}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-base text-slate-500">{t.technology.pubsNote}</p>
+            <p className="mt-5 rounded-2xl bg-[#f1f6ff] p-5 text-lg font-medium leading-8 text-slate-800 sm:p-6 sm:text-xl">
+              {t.technology.patent}
+            </p>
+          </motion.div>
         </div>
       </section>
     </>

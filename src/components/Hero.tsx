@@ -14,9 +14,6 @@ export default function Hero() {
     transition: { duration: 0.6 },
   };
 
-  const isKoHighlightPhrase =
-    t.hero.title_highlight2.includes("정신건강") &&
-    t.hero.title_highlight2.includes("장-뇌 축");
   const isKorean = lang === "ko";
 
   return (
@@ -25,49 +22,44 @@ export default function Hero() {
       className="w-full bg-[radial-gradient(circle_at_top,#12345c_0%,#0b1d37_42%,#081321_100%)] px-4 pb-16 pt-16 text-white sm:px-6 sm:pb-20 sm:pt-20 lg:px-8 lg:pb-24 lg:pt-24"
     >
       <div className="mx-auto flex min-h-[60vh] max-w-6xl flex-col justify-center sm:min-h-[65vh] lg:min-h-[70vh]">
+        <motion.p
+          {...fadeInUp}
+          className="mx-auto mb-6 text-center text-base font-semibold uppercase tracking-[0.18em] text-cyan-200/80 sm:mb-8 sm:text-lg md:text-xl lg:text-2xl lg:tracking-[0.24em]"
+        >
+          <span className="normal-case italic tracking-normal">Akkermansia muciniphila</span>
+          <span className="mx-2 text-cyan-200/40">·</span>
+          Precision Neurobiome
+        </motion.p>
+
         <motion.h1
           {...fadeInUp}
-          className="mx-auto max-w-4xl text-center text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl md:text-6xl lg:text-[5.5rem]"
+          aria-label={t.hero.lines.map((line) => line.map((p) => p.text).join("")).join(" ")}
+          className="mx-auto max-w-6xl text-center text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl lg:text-[5.75rem]"
         >
-          {(t.hero.title_start || t.hero.title_highlight1) && (
-            <span className="block">
-              {t.hero.title_start}
-              {t.hero.title_highlight1 && (
-                <span className="bg-gradient-to-r from-blue-400 to-brand bg-clip-text text-transparent">
-                  {t.hero.title_highlight1}
-                </span>
+          {t.hero.lines.map((line, i) => (
+            <span key={i} className="block text-slate-100">
+              {line.map((part, j) =>
+                part.hl ? (
+                  <span
+                    key={j}
+                    className="bg-gradient-to-r from-blue-400 to-brand bg-clip-text text-transparent"
+                  >
+                    {part.text}
+                  </span>
+                ) : (
+                  <span key={j}>{part.text}</span>
+                )
               )}
             </span>
-          )}
-
-          {t.hero.title_mid && (
-            <span className="mx-auto mt-2 block w-fit text-xl font-medium leading-snug text-slate-100 sm:mt-3 sm:text-2xl md:text-4xl lg:text-5xl">
-              {t.hero.title_mid}
-            </span>
-          )}
-
-          {isKoHighlightPhrase ? (
-            <span className="mt-2 block leading-snug text-slate-100 sm:mt-3">
-              <span className="bg-gradient-to-r from-blue-400 to-brand bg-clip-text text-transparent">
-                정신건강
-              </span>
-              을 위한 혁신적{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-brand bg-clip-text text-transparent">
-                장-뇌 축
-              </span>{" "}
-              기술
-            </span>
-          ) : (
-            t.hero.title_highlight2 && (
-              <span className="mt-2 block leading-snug sm:mt-3">
-                <span className="bg-gradient-to-r from-blue-400 to-brand bg-clip-text text-transparent">
-                  {t.hero.title_highlight2}
-                  {t.hero.title_end}
-                </span>
-              </span>
-            )
-          )}
+          ))}
         </motion.h1>
+
+        <motion.p
+          {...fadeInUp}
+          className="mx-auto mt-6 max-w-4xl text-center text-lg leading-8 text-slate-200 sm:mt-8 sm:text-xl sm:leading-9 md:text-2xl md:leading-10"
+        >
+          {t.hero.description}
+        </motion.p>
 
         <motion.div {...fadeInUp} className="mt-8 flex justify-center sm:mt-10 md:mt-12">
           <a
