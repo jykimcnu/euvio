@@ -1,12 +1,7 @@
 "use client";
 
-import React, {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  ReactNode,
-} from "react";
+import React, { createContext, useContext, useEffect, ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Language, translations, Translation } from "@/lib/translations";
 
 interface LanguageContextType {
@@ -19,30 +14,21 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
   undefined
 );
 
+/** 언어별 주소. 국문은 "/", 영문은 "/en" 입니다. */
+export const LANGUAGE_PATHS: Record<Language, string> = { ko: "/", en: "/en" };
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>("ko");
+  const pathname = usePathname();
+  const router = useRouter();
 
-  // 🔥 최초 로드 시 localStorage 또는 브라우저 언어 반영
-  useEffect(() => {
-    const savedLang = localStorage.getItem("lang") as Language | null;
+  // 언어는 주소로 정해집니다. 검색엔진이 국문과 영문을 각각 읽을 수 있도록
+  // 브라우저 언어나 저장된 값으로 바꾸지 않습니다.
+  const lang: Language = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ko";
 
-    if (savedLang === "ko" || savedLang === "en") {
-      setLangState(savedLang);
-    } else {
-      const browserLang = navigator.language.toLowerCase();
-
-      if (browserLang.startsWith("ko")) {
-        setLangState("ko");
-      } else {
-        setLangState("en");
-      }
-    }
-  }, []);
-
-  // 🔥 언어 변경 시 저장 + html lang 반영
+  // 언어를 바꾸면 해당 언어의 주소로 이동합니다. 보고 있던 구역(#...)은 유지합니다.
   const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    localStorage.setItem("lang", newLang);
+    if (newLang === lang) return;
+    router.push(LANGUAGE_PATHS[newLang] + window.location.hash);
   };
 
   useEffect(() => {

@@ -3,7 +3,7 @@ import { Inter, Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "./LanguageContext";
 import Navbar from "@/components/Navbar";
-import { SITE_URL, CONTACT_EMAIL } from "@/lib/site";
+import { SITE_URL, CONTACT_EMAIL, NAVER_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -30,7 +30,14 @@ export const metadata: Metadata = {
     "유비오", "EuVio", "아커만시아", "아커만시아 뮤시니필라", "Akkermansia muciniphila", "Akkermansia",
     "장-뇌 축", "gut-brain axis", "Neurobiome", "마이크로바이옴", "MindBiotics",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    languages: { ko: "/", en: "/en", "x-default": "/" },
+  },
+  verification: {
+    ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+    ...(NAVER_SITE_VERIFICATION ? { other: { "naver-site-verification": NAVER_SITE_VERIFICATION } } : {}),
+  },
   openGraph: {
     type: "website",
     url: "/",
