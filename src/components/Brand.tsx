@@ -35,7 +35,7 @@ export default function Brand() {
           <div className="flex flex-col space-y-5 sm:space-y-6">
             <div className="w-full max-w-[12rem] sm:max-w-[15rem]">
               <img
-                src="/images/euvio-logo-healthcare.svg?v=12"
+                src="/images/euvio-logo-healthcare.png?v=2"
                 alt="EuVio HealthCare Logo"
                 className="h-auto w-full object-contain"
               />
@@ -44,7 +44,7 @@ export default function Brand() {
               {t.brand.title}
             </h3>
 
-            <p className="max-w-3xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8 md:text-xl md:leading-9">
+            <p className="max-w-3xl text-base leading-7 text-white sm:text-lg sm:leading-8 md:text-xl md:leading-9">
               {highlightMindBiotics(t.brand.description)}
             </p>
 
@@ -52,7 +52,7 @@ export default function Brand() {
               {t.brand.chips.map((chip: string) => (
                 <span
                   key={chip}
-                  className="inline-flex items-center rounded-full border border-slate-700 bg-slate-800/70 px-4 py-2 text-sm text-slate-100 sm:px-5 sm:text-base"
+                  className="inline-flex items-center rounded-full border border-slate-700 bg-slate-800/70 px-4 py-2 text-sm text-white sm:px-5 sm:text-base"
                 >
                   {chip}
                 </span>

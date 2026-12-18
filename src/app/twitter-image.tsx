@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "EuVio Inc. | Akkermansia muciniphila: Beyond Probiotics, Toward Therapeutics";
+export const alt = "EuVio Inc. | Akkermansia, from Probiotics to Pharmaceuticals";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,7 +24,7 @@ export default function Image() {
         </div>
         <div style={{ fontSize: 100, fontWeight: 800, marginTop: 24, display: "flex" }}>EuVio Inc.</div>
         <div style={{ fontSize: 44, marginTop: 24, color: "#dbeafe", display: "flex" }}>
-          Beyond Probiotics, Toward Therapeutics
+          Akkermansia, from Probiotics to Pharmaceuticals
         </div>
       </div>
     ),

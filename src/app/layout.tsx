@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "./LanguageContext";
 import Navbar from "@/components/Navbar";
@@ -10,12 +10,21 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+// 제목용 명조체 (미리보기 화면에서 사용)
+const serifKr = Noto_Serif_KR({
+  variable: "--font-serif-kr",
+  weight: ["600", "700"],
+  subsets: ["latin"],
+  preload: false,
+});
+
+
 const description =
-  "유비오(EuVio)는 아커만시아 뮤시니필라(Akkermansia muciniphila)가 장-뇌 축을 통해 신경세포에 작용하는 기전을 연구합니다. 프로바이오틱스를 넘어 의약품 개발까지. EuVio studies Akkermansia muciniphila and the gut-brain axis, beyond probiotics toward therapeutics.";
+  "유비오(EuVio)는 아커만시아 뮤시니필라(Akkermansia muciniphila)가 장-뇌 축을 통해 신경세포에 작용하는 기전을 연구합니다. 차세대 프로바이오틱스부터 치료제까지, 과학으로 발견해서 기술로 구현합니다. Akkermansia, from Probiotics to Pharmaceuticals.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "유비오(EuVio Inc.) | 아커만시아 뮤시니필라: 프로바이오틱스를 넘어 의약품으로",
+  title: "유비오(EuVio Inc.) | 아커만시아, 프로바이오틱스부터 의약품까지",
   description,
   keywords: [
     "유비오", "EuVio", "아커만시아", "아커만시아 뮤시니필라", "Akkermansia muciniphila", "Akkermansia",
@@ -26,14 +35,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "EuVio Inc.",
-    title: "유비오(EuVio) | 아커만시아, 프로바이오틱스를 넘어 의약품 개발까지",
+    title: "유비오(EuVio) | 아커만시아, 프로바이오틱스부터 의약품까지",
     description,
     locale: "ko_KR",
     alternateLocale: ["en_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "EuVio | Akkermansia muciniphila: Beyond Probiotics, Toward Therapeutics",
+    title: "EuVio | Akkermansia, from Probiotics to Pharmaceuticals",
     description,
   },
 };
@@ -70,7 +79,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body
-        className={`${inter.variable} antialiased bg-slate-50 text-slate-900 overflow-x-hidden`}
+        className={`${inter.variable} ${serifKr.variable} antialiased bg-slate-50 text-black overflow-x-hidden`}
       >
         <script
           type="application/ld+json"
@@ -78,7 +87,7 @@ export default function RootLayout({
         />
         <LanguageProvider>
           <Navbar />
-          <div className="pt-24 md:pt-28">
+          <div className="pt-[var(--nav-h)]">
             {children}
           </div>
         </LanguageProvider>

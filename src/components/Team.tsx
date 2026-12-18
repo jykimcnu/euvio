@@ -35,14 +35,14 @@ export default function Team() {
               {t.nav.leadership}
             </h2>
 
-            <h3 className="max-w-4xl text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl md:text-5xl lg:text-[3.4rem] lg:leading-[1.04]">
+            <h3 className="max-w-4xl text-xl font-extrabold tracking-tight text-black sm:text-2xl md:text-3xl lg:text-4xl lg:leading-[1.15]">
               {t.leadership.title}
             </h3>
 
             <div className="mt-5 h-1.5 w-20 rounded-full bg-gradient-to-r from-brand via-sky-400 to-cyan-300 sm:mt-6 sm:w-24" />
 
             {leadershipLead && (
-              <div className="mt-6 flex items-start gap-3 sm:mt-8 sm:gap-5 text-slate-800">
+              <div className="mt-6 flex items-start gap-3 sm:mt-8 sm:gap-5 text-black">
                 <span
                   className="mt-2 inline-block h-2 w-2 flex-shrink-0 rounded-full bg-brand sm:mt-3 sm:h-2.5 sm:w-2.5"
                   aria-hidden="true"
@@ -57,7 +57,7 @@ export default function Team() {
               {leadershipDetails.map((paragraph: string) => (
                 <li
                   key={paragraph}
-                  className="flex items-start gap-3 sm:gap-4 text-slate-800"
+                  className="flex items-start gap-3 sm:gap-4 text-black"
                 >
                   <span
                     className="mt-2 inline-block h-2 w-2 flex-shrink-0 rounded-full bg-brand sm:mt-3 sm:h-2.5 sm:w-2.5"

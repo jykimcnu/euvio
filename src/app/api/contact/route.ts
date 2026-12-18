@@ -5,6 +5,12 @@ import { CONTACT_EMAIL } from "@/lib/site";
 // Without RESEND_API_KEY the route answers 503 and the form shows the e-mail address instead.
 
 const MAX = { name: 100, email: 200, org: 200, message: 5000 };
+const INQUIRY_TYPES: Record<string, string> = {
+  investment: "투자 문의",
+  research: "공동연구 문의",
+  business: "사업 제휴 문의",
+  general: "일반 문의",
+};
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function escapeHtml(s: string) {
@@ -29,6 +35,8 @@ export async function POST(request: Request) {
   const org = String(body.org ?? "").trim();
   const message = String(body.message ?? "").trim();
   const consent = body.consent === true;
+  const inquiryKey = String(body.inquiryType ?? "");
+  const inquiryType = Object.hasOwn(INQUIRY_TYPES, inquiryKey) ? INQUIRY_TYPES[inquiryKey] : INQUIRY_TYPES.general;
 
   if (!name || !email || !message || !consent) {
     return Response.json({ error: "missing_fields" }, { status: 400 });
@@ -49,8 +57,8 @@ export async function POST(request: Request) {
       from: process.env.CONTACT_FROM ?? "EuVio Website <onboarding@resend.dev>",
       to: [CONTACT_EMAIL],
       reply_to: email,
-      subject: `[EuVio 웹사이트 문의] ${name}${org ? ` (${org})` : ""}`,
-      html: `<p><b>이름</b>: ${escapeHtml(name)}<br/><b>이메일</b>: ${escapeHtml(email)}<br/><b>소속</b>: ${escapeHtml(org || "-")}</p><p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
+      subject: `[EuVio 웹사이트 ${inquiryType}] ${name}${org ? ` (${org})` : ""}`,
+      html: `<p><b>문의 유형</b>: ${inquiryType}<br/><b>이름</b>: ${escapeHtml(name)}<br/><b>이메일</b>: ${escapeHtml(email)}<br/><b>소속</b>: ${escapeHtml(org || "-")}</p><p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
     }),
   });
 
