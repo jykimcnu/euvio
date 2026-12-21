@@ -3,7 +3,13 @@ import { Inter, Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "./LanguageContext";
 import Navbar from "@/components/Navbar";
-import { SITE_URL, CONTACT_EMAIL, NAVER_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION } from "@/lib/site";
+import {
+  SITE_URL,
+  CONTACT_EMAIL,
+  NAVER_SITE_VERIFICATION,
+  GOOGLE_SITE_VERIFICATION,
+  BING_SITE_VERIFICATION,
+} from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -36,7 +42,15 @@ export const metadata: Metadata = {
   },
   verification: {
     ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
-    ...(NAVER_SITE_VERIFICATION ? { other: { "naver-site-verification": NAVER_SITE_VERIFICATION } } : {}),
+    // 네이버와 Bing은 같은 other 칸에 들어갑니다. 값이 빈 것은 태그가 나오지 않습니다.
+    ...(NAVER_SITE_VERIFICATION || BING_SITE_VERIFICATION
+      ? {
+          other: {
+            ...(NAVER_SITE_VERIFICATION ? { "naver-site-verification": NAVER_SITE_VERIFICATION } : {}),
+            ...(BING_SITE_VERIFICATION ? { "msvalidate.01": BING_SITE_VERIFICATION } : {}),
+          },
+        }
+      : {}),
   },
   openGraph: {
     type: "website",

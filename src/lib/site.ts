@@ -5,3 +5,6 @@ export const CONTACT_EMAIL = "euvio@euvio.co.kr";
 // content 값만 따옴표 안에 넣습니다. 비워 두면 태그가 나오지 않습니다.
 export const NAVER_SITE_VERIFICATION = "ed647c8c3785e76fed6c631c89eb735c4bafe6a3";
 export const GOOGLE_SITE_VERIFICATION = "Os4rtN5XtQEaLGNDCdUBE9YFaz-VEJY51IL2MouyE9Q";
+
+// Bing 웹마스터 도구 소유 확인 코드. content 값만 따옴표 안에 넣습니다. 비워 두면 태그가 나오지 않습니다.
+export const BING_SITE_VERIFICATION = "1C75C8BC68689A3DE6014A263B1337E7";
