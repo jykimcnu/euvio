@@ -43,7 +43,8 @@ export const publications: Publication[] = [
       ko: "아커만시아 투여 후 신경세포 위축이 완화됨 (우울 유사 표현형을 보이는 돌연변이 마우스)",
       en: "Akkermansia alleviated neuronal atrophy in mutant mice with depression-like phenotypes"
     },
-    doi: "10.1080/19490976.2025.2508424",
+    // 링크를 표시하지 않기 위해 비워 둡니다. DOI: 10.1080/19490976.2025.2508424
+    doi: "",
     status: { ko: "", en: "" }
   }
 ];
