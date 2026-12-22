@@ -356,7 +356,7 @@ export default function PreviewPage() {
                     Akkermansia muciniphila
                   </span>
                   <span className="hidden h-px w-8 bg-black sm:inline-block" aria-hidden="true" />
-                  <Kicker>Precision Neurobiome</Kicker>
+                  <Kicker>Neurobiome</Kicker>
                 </p>
                 <h1
                   style={SERIF}
@@ -638,6 +638,7 @@ export default function PreviewPage() {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-3 text-sm font-medium leading-6 text-black">{p.path.ipNote}</p>
               </div>
             </div>
           </div>
@@ -651,10 +652,20 @@ export default function PreviewPage() {
               {statusLabels.done}
             </li>
             <li className="flex items-center gap-2">
-              <span className="h-1.5 w-8 overflow-hidden rounded-full bg-black/20" aria-hidden="true">
-                <span className="block h-full w-1/2 bg-black" />
-              </span>
+              <span
+                className="h-1.5 w-8 rounded-full"
+                style={{ backgroundImage: "repeating-linear-gradient(135deg, #000 0 5px, rgba(0,0,0,0.2) 5px 10px)" }}
+                aria-hidden="true"
+              />
               {statusLabels.inProgress}
+            </li>
+            <li className="flex items-center gap-2">
+              <span
+                className="h-1.5 w-8 rounded-full bg-black/20"
+                style={{ boxShadow: "inset 0 0 0 1.5px #000" }}
+                aria-hidden="true"
+              />
+              {statusLabels.preparing}
             </li>
             <li className="flex items-center gap-2">
               <span className="h-1.5 w-8 rounded-full bg-black/20" aria-hidden="true" />
@@ -696,16 +707,17 @@ export default function PreviewPage() {
                     <li key={stepIndex}>
                       <span
                         className="block h-2 overflow-hidden rounded-full"
-                        style={{ backgroundColor: step.status === "done" ? color.fill : color.tint }}
+                        style={{
+                          // 진행률 수치는 쓰지 않고 네 단계만 구분합니다: 완료(채움), 진행 중(빗금), 준비 중(테두리), 계획(옅은 바탕).
+                          backgroundColor: step.status === "done" ? color.fill : color.tint,
+                          backgroundImage:
+                            step.status === "inProgress"
+                              ? `repeating-linear-gradient(135deg, ${color.fill} 0 5px, ${color.tint} 5px 10px)`
+                              : undefined,
+                          boxShadow: step.status === "preparing" ? `inset 0 0 0 1.5px ${color.fill}` : undefined,
+                        }}
                         aria-hidden="true"
-                      >
-                        {step.status !== "done" && step.progress > 0 && (
-                          <span
-                            className="block h-full"
-                            style={{ width: `${Math.round(step.progress * 100)}%`, backgroundColor: color.fill }}
-                          />
-                        )}
-                      </span>
+                      />
                       <span style={mono} className="mt-3 block text-xs font-semibold text-black">
                         {index2(stepIndex)} · {statusLabels[step.status]}
                       </span>
@@ -720,12 +732,12 @@ export default function PreviewPage() {
                     <li
                       key={stepIndex}
                       className="relative border-l-2 py-2 pl-6"
-                      style={{ borderColor: step.status !== "done" && step.progress === 0 ? color.tint : color.fill }}
+                      style={{ borderColor: step.status === "planned" ? color.tint : color.fill }}
                     >
                       <span
                         className="absolute -left-[7px] top-3.5 h-3 w-3 rounded-full border-2"
                         style={{
-                          borderColor: step.status !== "done" && step.progress === 0 ? color.tint : color.fill,
+                          borderColor: step.status === "planned" ? color.tint : color.fill,
                           backgroundColor: step.status === "done" ? color.fill : "#ffffff",
                         }}
                         aria-hidden="true"
@@ -733,8 +745,7 @@ export default function PreviewPage() {
                       <span className="text-base font-bold text-black">{step.name}</span>
                       <span style={mono} className="text-xs font-semibold text-black">
                         {" "}
-                        {/* 좁은 화면에는 진행 막대가 없으므로, 막 시작한 단계는 "착수"로 구분합니다. */}
-                        · {step.status === "inProgress" && step.progress < 0.3 ? statusLabels.started : statusLabels[step.status]}
+                        · {statusLabels[step.status]}
                       </span>
                     </li>
                   ))}
@@ -759,6 +770,14 @@ export default function PreviewPage() {
                       <span className="hidden sm:inline"> — </span>
                       {t.brand.tagline}
                     </span>
+                  </p>
+                )}
+                {track.key === "hc" && (
+                  <p className="mt-2 text-base leading-7 text-black">
+                    <span className="font-bold" style={{ color: color.fill }}>
+                      {p.path.petLabel}
+                    </span>
+                    <span className="font-medium">: {p.path.petBody}</span>
                   </p>
                 )}
               </article>

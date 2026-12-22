@@ -20,7 +20,7 @@ export default function Image() {
         }}
       >
         <div style={{ fontSize: 30, letterSpacing: 4, color: "#a5f3fc", display: "flex" }}>
-          Akkermansia muciniphila · Precision Neurobiome
+          Akkermansia muciniphila · Neurobiome
         </div>
         <div style={{ fontSize: 100, fontWeight: 800, marginTop: 24, display: "flex" }}>EuVio Inc.</div>
         <div style={{ fontSize: 44, marginTop: 24, color: "#dbeafe", display: "flex" }}>

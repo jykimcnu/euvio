@@ -17,7 +17,7 @@ export const translations = {
       partnership: "Partnership"
     },
     hero: {
-      badge: "Akkermansia muciniphila · Precision Neurobiome",
+      badge: "Akkermansia muciniphila · Neurobiome",
       lines: [
         [{ text: "Akkermansia", hl: true }, { text: ",", hl: false }],
         [{ text: "from Probiotics", hl: false }],
@@ -131,12 +131,12 @@ export const translations = {
         },
         {
           title: "Safety assessment",
-          body: "In 2021 EFSA concluded that a specific strain of pasteurized Akkermansia muciniphila is safe under defined conditions of use, and the EU authorized it as a novel food in 2022. In Korea, strains from other companies have also been reviewed by the Ministry of Food and Drug Safety. Such assessments are strain-specific; EuVio is carrying out a separate safety assessment of its own strains.",
+          body: "In 2021 EFSA concluded that a specific strain of pasteurized Akkermansia muciniphila is safe under defined conditions of use, and the EU authorized it as a novel food in 2022. In Korea, strains from other companies have also been reviewed by the Ministry of Food and Drug Safety. Such assessments are strain-specific; EuVio is preparing a separate safety assessment of its own strains.",
           source: "EFSA Journal 2021;19(9):6780",
           href: "https://doi.org/10.2903/j.efsa.2021.6780"
         }
       ],
-      closing: "Not all Akkermansia muciniphila strains are alike. EuVio analyzes the genomes of Akkermansia strains isolated from humans and evaluates their physiological characteristics and functional benefits."
+      closing: "Not all Akkermansia muciniphila strains are alike. EuVio analyzes the genomes of the Akkermansia strains it has isolated and evaluates their physiological characteristics and functional benefits."
     },
     technology: {
       title: "Science & Technology",
@@ -160,8 +160,8 @@ export const translations = {
           key: "strainDiscovery",
           name: "Strain Discovery",
           title: "Strain discovery and characterization",
-          description: "We isolate Akkermansia strains from the human gut and analyze their genomes and physiological characteristics.",
-          meaning: "Our own strains, isolated directly from humans",
+          description: "We isolate Akkermansia strains from the human and mouse gut and analyze their genomes and physiological characteristics.",
+          meaning: "Our own strains, isolated directly from humans and mice",
           status: ""
         },
         {
@@ -258,7 +258,7 @@ export const translations = {
           steps: [
             { name: "Strain selection", status: "done", progress: 1 },
             { name: "Large-scale culture", status: "inProgress", progress: 0.5 },
-            { name: "Safety assessment", status: "preparing", progress: 0.2 },
+            { name: "Safety assessment", status: "preparing", progress: 0 },
             { name: "Human studies", status: "planned", progress: 0 },
             { name: "Ingredient recognition", status: "planned", progress: 0 },
             { name: "Product launch", status: "planned", progress: 0 }
@@ -410,7 +410,7 @@ export const translations = {
         claim: "Proprietary strains, R&D capability at the level of neuronal analysis, and genome-editing technology are EuVio's strengths."
       },
       proof: {
-        claim: "Neurons atrophied by chronic stress or depression recovered after Akkermansia administration, a finding we published in international journals.",
+        claim: "Neuronal atrophy caused by chronic stress or depression was alleviated after Akkermansia administration, a finding we published in international journals.",
         lead: "Structural change in neurons is directly linked to function, because dendrites and dendritic spines, which are parts of the neuron, are the structures through which neurons exchange signals with one another.",
         mouse: "Mouse model",
         themesTitle: "Research themes",
@@ -439,6 +439,9 @@ export const translations = {
       path: {
         claim: "One microbe, moving forward along two development pathways.",
         brandLabel: "Consumer brand",
+        petLabel: "Companion animals",
+        petBody: "We are also considering products for companion animals.",
+        ipNote: "EuVio holds the rights to all of the patents and applications listed above.",
         moreLabel: "Business direction and partnership areas"
       },
       team: {
@@ -483,7 +486,7 @@ export const translations = {
       partnership: "PARTNERSHIP"
     },
     hero: {
-      badge: "Akkermansia muciniphila · Precision Neurobiome",
+      badge: "Akkermansia muciniphila · Neurobiome",
       lines: [
         [{ text: "아커만시아", hl: true }, { text: ",", hl: false }],
         [{ text: "프로바이오틱스부터", hl: false }],
@@ -597,12 +600,12 @@ export const translations = {
         },
         {
           title: "안전성 평가",
-          body: "유럽식품안전청(EFSA)은 2021년 저온 살균한 아커만시아 뮤시니필라의 특정 균주가 정해진 섭취 조건에서 안전하다는 의견을 냈고, 유럽연합은 2022년 이를 신규 식품(novel food)으로 승인했습니다. 국내에서도 다른 기업의 균주가 식품의약품안전처 심사를 거친 사례가 있습니다. 이런 평가는 균주별로 이루어지며, 유비오의 균주는 별도로 안전성 평가를 진행하고 있습니다.",
+          body: "유럽식품안전청(EFSA)은 2021년 저온 살균한 아커만시아 뮤시니필라의 특정 균주가 정해진 섭취 조건에서 안전하다는 의견을 냈고, 유럽연합은 2022년 이를 신규 식품(novel food)으로 승인했습니다. 국내에서도 다른 기업의 균주가 식품의약품안전처 심사를 거친 사례가 있습니다. 이런 평가는 균주별로 이루어지며, 유비오의 균주는 별도의 안전성 평가를 준비하고 있습니다.",
           source: "EFSA Journal 2021;19(9):6780",
           href: "https://doi.org/10.2903/j.efsa.2021.6780"
         }
       ],
-      closing: "모든 아커만시아 뮤시니필라 균주가 같지는 않습니다. \n유비오(EuVio)는 인체에서 분리한 아커만시아 균주의 유전체를 분석하고 생리적 특성과 기능적 효용성을 평가합니다."
+      closing: "모든 아커만시아 뮤시니필라 균주가 같지는 않습니다. \n유비오(EuVio)는 직접 분리한 아커만시아 균주의 유전체를 분석하고 생리적 특성과 기능적 효용성을 평가합니다."
     },
     technology: {
       title: "Science & Technology",
@@ -626,8 +629,8 @@ export const translations = {
           key: "strainDiscovery",
           name: "Strain Discovery",
           title: "균주 발굴 및 특성 분석",
-          description: "사람의 장에서 아커만시아 균주를 분리하고, 유전체와 생리적 특성을 분석합니다.",
-          meaning: "사람에게서 직접 분리한 자체 균주",
+          description: "사람과 마우스의 장에서 아커만시아 균주를 분리하고, 유전체와 생리적 특성을 분석합니다.",
+          meaning: "사람과 마우스에서 직접 분리한 자체 균주",
           status: ""
         },
         {
@@ -724,7 +727,7 @@ export const translations = {
           steps: [
             { name: "균주 선별", status: "done", progress: 1 },
             { name: "대량배양", status: "inProgress", progress: 0.5 },
-            { name: "안전성 평가", status: "preparing", progress: 0.2 },
+            { name: "안전성 평가", status: "preparing", progress: 0 },
             { name: "인체적용시험", status: "planned", progress: 0 },
             { name: "원료 인정", status: "planned", progress: 0 },
             { name: "제품화", status: "planned", progress: 0 }
@@ -876,7 +879,7 @@ export const translations = {
         claim: "자체 균주, 신경세포 분석 수준의 R&D 능력, 유전자 편집 기술이 유비오의 경쟁력입니다."
       },
       proof: {
-        claim: "만성스트레스 또는 우울증상 시 위축된 신경세포 구조가 아커만시아 투여 후 정상으로 회복되는 것을 관찰했고, 이를 국제 학술지에 발표했습니다.",
+        claim: "만성스트레스 또는 우울증상 시 신경세포의 위축이 아커만시아 투여 후 완화되는 것을 관찰했고, 이를 국제 학술지에 발표했습니다.",
         lead: "신경세포의 구조 변화는 기능과 직접적으로 연관되어 있습니다. 신경세포를 구성하는 수상돌기와 수상돌기 가시는 신경세포가 서로 신호를 주고받는 구조이기 때문입니다.",
         mouse: "마우스 모델",
         themesTitle: "연구 주제",
@@ -905,6 +908,9 @@ export const translations = {
       path: {
         claim: "하나의 미생물, 두 가지 개발 경로로 나아갑니다.",
         brandLabel: "소비자 브랜드",
+        petLabel: "반려동물",
+        petBody: "반려동물용 제품 개발도 검토하고 있습니다.",
+        ipNote: "위 특허와 출원의 권리는 모두 유비오(EuVio)가 보유하고 있습니다.",
         moreLabel: "사업 방향과 협력 분야"
       },
       team: {

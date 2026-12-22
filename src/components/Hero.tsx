@@ -26,7 +26,7 @@ export default function Hero() {
         >
           <span className="normal-case italic tracking-normal">Akkermansia muciniphila</span>
           <span className="mx-2 text-cyan-200/40">·</span>
-          Precision Neurobiome
+          Neurobiome
         </motion.p>
 
         <motion.h1
