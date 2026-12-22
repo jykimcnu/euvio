@@ -1,7 +1,6 @@
 "use client";
 
-import { CSSProperties, ReactNode, useState } from "react";
-import ContactForm, { InquiryType } from "./ContactForm";
+import { CSSProperties, ReactNode } from "react";
 import Footer from "./Footer";
 import { useLanguage } from "@/app/LanguageContext";
 import { patents } from "@/lib/patents";
@@ -28,7 +27,6 @@ const LANE: Record<string, { line: string; fill: string; tint: string }> = {
 const NEUTRAL = { line: "#000000", fill: "#000000", tint: "#dddddd" };
 const lane = (key: string) => LANE[key] ?? NEUTRAL;
 
-const INQUIRY_TYPES: InquiryType[] = ["investment", "research", "business", "general"];
 
 // 고정폭 글꼴과 넓은 자간은 영문·숫자 라벨에만 씁니다. 한글 라벨은 고딕체로 둡니다.
 const isLatin = (node: ReactNode) => typeof node === "string" && /^[\u0000-\u024F\u2000-\u21FF]*$/.test(node);
@@ -334,7 +332,6 @@ function AxisArt() {
 export default function PreviewPage() {
   const { t, lang } = useLanguage();
   const p = t.preview;
-  const [inquiryType, setInquiryType] = useState<InquiryType>("general");
 
   // 제목의 "프로바이오틱스"는 초록, "의약품"은 파랑으로 표시합니다.
   const toneColor: Record<string, string | undefined> = { hc: GREEN, bt: BLUE, none: undefined };
@@ -924,45 +921,35 @@ export default function PreviewPage() {
             >
               {t.partnership.title}
             </h2>
-            <div role="group" aria-label={t.contact.form.inquiryType} className="mt-7 flex flex-wrap gap-2">
-              {t.partnership.tracks.map((track) => {
-                const type = INQUIRY_TYPES.find((value) => value === track.key);
-                if (!type) return null;
-                return (
-                  <button
-                    key={track.key}
-                    type="button"
-                    onClick={() => setInquiryType(type)}
-                    aria-pressed={inquiryType === type}
-                    className={`rounded-md border border-white px-4 py-2 text-sm font-bold transition sm:text-base ${
-                      inquiryType === type ? "bg-white text-black" : "text-white hover:bg-white/10"
-                    }`}
-                  >
-                    {track.cta}
-                  </button>
-                );
-              })}
-            </div>
-            <dl className="mt-10 grid gap-6 border-t border-white/30 pt-6 text-base sm:grid-cols-2 lg:mt-auto">
-              <div>
-                <dt style={mono} className="text-xs font-bold uppercase tracking-[0.14em]">
-                  {t.contact.emailLabel}
-                </dt>
-                <dd className="mt-2">
-                  <a href={`mailto:${t.contact.email}`} className="underline underline-offset-4">
-                    {t.contact.email}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt style={mono} className="text-xs font-bold uppercase tracking-[0.14em]">
-                  {t.contact.addressLabel}
-                </dt>
-                <dd className="mt-2 leading-7">{t.contact.headquarters}</dd>
-              </div>
-            </dl>
           </div>
-          <ContactForm compact inquiryType={inquiryType} onInquiryTypeChange={setInquiryType} />
+          {/* 문의 양식 대신 이메일 주소를 직접 보여 줍니다. 문의 유형 버튼은 제목이 채워진 메일 작성 창을 엽니다. */}
+          <div className="flex flex-col justify-center border-t border-white/30 pt-8 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
+            <span style={mono} className="text-xs font-bold uppercase tracking-[0.14em]">
+              {t.contact.emailLabel}
+            </span>
+            <a
+              href={`mailto:${t.contact.email}`}
+              style={SERIF}
+              className="mt-3 w-fit break-all text-2xl font-bold underline underline-offset-8 sm:text-3xl lg:text-4xl"
+            >
+              {t.contact.email}
+            </a>
+            <div className="mt-7 flex flex-wrap gap-2">
+              {t.partnership.tracks.map((track) => (
+                <a
+                  key={track.key}
+                  href={`mailto:${t.contact.email}?subject=${encodeURIComponent(`[${track.cta}]`)}`}
+                  className="rounded-md border border-white px-4 py-2 text-sm font-bold text-white transition hover:bg-white hover:text-black sm:text-base"
+                >
+                  {track.cta}
+                </a>
+              ))}
+            </div>
+            <span style={mono} className="mt-10 text-xs font-bold uppercase tracking-[0.14em]">
+              {t.contact.addressLabel}
+            </span>
+            <p className="mt-2 text-base leading-7">{t.contact.headquarters}</p>
+          </div>
         </div>
       </section>
 
