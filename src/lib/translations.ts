@@ -439,8 +439,6 @@ export const translations = {
       path: {
         claim: "One microbe, moving forward along two development pathways.",
         brandLabel: "Consumer brand",
-        petLabel: "Companion animals",
-        petBody: "We are also considering products for companion animals.",
         ipNote: "EuVio holds the rights to all of the patents and applications listed above.",
         moreLabel: "Business direction and partnership areas"
       },
@@ -908,8 +906,6 @@ export const translations = {
       path: {
         claim: "하나의 미생물, 두 가지 개발 경로로 나아갑니다.",
         brandLabel: "소비자 브랜드",
-        petLabel: "반려동물",
-        petBody: "반려동물용 제품 개발도 검토하고 있습니다.",
         ipNote: "위 특허와 출원의 권리는 모두 유비오(EuVio)가 보유하고 있습니다.",
         moreLabel: "사업 방향과 협력 분야"
       },

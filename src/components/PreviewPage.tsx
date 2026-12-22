@@ -772,14 +772,6 @@ export default function PreviewPage() {
                     </span>
                   </p>
                 )}
-                {track.key === "hc" && (
-                  <p className="mt-2 text-base leading-7 text-black">
-                    <span className="font-bold" style={{ color: color.fill }}>
-                      {p.path.petLabel}
-                    </span>
-                    <span className="font-medium">: {p.path.petBody}</span>
-                  </p>
-                )}
               </article>
             );
           })}
