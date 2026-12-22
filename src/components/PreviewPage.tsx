@@ -544,6 +544,57 @@ export default function PreviewPage() {
             <p className="mt-8 max-w-3xl">{p.proof.background.note}</p>
           </More>
 
+          {/* 두 논문을 나란히 놓아 하나의 이야기로 보여 줍니다. */}
+          <div className="mt-12">
+            <p className="text-xl font-bold text-black sm:text-2xl">{p.proof.compare.title}</p>
+            {/* 넓은 화면: 표 */}
+            <table className="mt-5 hidden w-full border-t-2 border-black text-left md:table">
+              <thead>
+                <tr className="border-b border-black">
+                  <th className="w-[16%] py-3" />
+                  {p.proof.compare.heads.map((head) => (
+                    <th key={head} scope="col" style={mono} className="w-[42%] py-3 pr-6 text-sm font-semibold text-black">
+                      {head}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {p.proof.compare.rows.map((row) => (
+                  <tr key={row.label} className="border-b border-black/15 align-top">
+                    <th scope="row" className="py-3 pr-4 text-base font-bold text-black">
+                      {row.label}
+                    </th>
+                    {row.values.map((value, index) => (
+                      <td key={index} className="py-3 pr-6 text-base font-medium leading-7 text-black">
+                        {value}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {/* 좁은 화면: 연구별 카드 */}
+            <div className="mt-5 grid gap-6 md:hidden">
+              {p.proof.compare.heads.map((head, index) => (
+                <div key={head} className="border-t-2 border-black pt-3">
+                  <p style={mono} className="text-sm font-semibold text-black">
+                    {head}
+                  </p>
+                  <dl className="mt-2">
+                    {p.proof.compare.rows.map((row) => (
+                      <div key={row.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border-b border-black/15 py-2">
+                        <dt className="text-base font-bold text-black">{row.label}</dt>
+                        <dd className="text-base font-medium leading-7 text-black">{row.values[index]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-base font-medium leading-7 text-black">{p.proof.compare.note}</p>
+          </div>
+
           <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <figure className="rounded-lg border border-black/20 p-5 sm:p-6" style={{ backgroundColor: PAPER }}>
               <figcaption className="text-base font-bold text-black sm:text-lg">{p.proof.figureTitle}</figcaption>

@@ -40,8 +40,8 @@ export const publications: Publication[] = [
     title:
       "Akkermansia muciniphila reverses neuronal atrophy in Negr1 knockout mice with depression-like phenotypes",
     summary: {
-      ko: "아커만시아 투여 후 위축된 신경세포 구조가 회복됨 (우울 유사 표현형을 보이는 돌연변이 마우스)",
-      en: "Akkermansia reversed neuronal atrophy in mutant mice with depression-like phenotypes"
+      ko: "아커만시아 투여 후 신경세포 위축이 완화됨 (우울 유사 표현형을 보이는 돌연변이 마우스)",
+      en: "Akkermansia alleviated neuronal atrophy in mutant mice with depression-like phenotypes"
     },
     doi: "10.1080/19490976.2025.2508424",
     status: { ko: "", en: "" }

@@ -419,6 +419,18 @@ export const translations = {
           { title: "Depression", body: "We studied neuronal structure in a mouse model with depression-like phenotypes.", status: "Mouse model · published" },
           { title: "Cognitive function", body: "We are studying the relationship between Akkermansia and cognitive function in mouse models.", status: "Mouse model · under way" }
         ],
+        compare: {
+          title: "Findings carried across two strains and two animal models",
+          heads: ["First study", "Second study"],
+          rows: [
+            { label: "Published", values: ["Gut Microbes · 2025", "Journal of Microbiology · 2026"] },
+            { label: "Strain", values: ["m3-2", "H29"] },
+            { label: "Animal model", values: ["Mutant mice with depression-like phenotypes", "Chronic stress mice"] },
+            { label: "Observation", values: ["Depression-related behavior and neuronal atrophy were alleviated", "Stress-related behavior and neuronal atrophy were alleviated"] },
+            { label: "Related patent", values: ["Registered 10-2835266", "Filed 10-2025-0046617"] }
+          ],
+          note: "Different strains and different models gave results pointing in the same direction."
+        },
         figureTitle: "Akkermansia restores neuronal structure atrophied by chronic stress.",
         figures: [
           { src: "/images/research/neuron-tracings.png", width: 1463, height: 472, widthPercent: 100, panels: [] as { src: string; width: number; height: number }[], caption: "Dendritic morphology of neurons", alt: "Tracings of three neurons. From left: control, chronic stress, chronic stress with Akkermansia." },
@@ -886,6 +898,18 @@ export const translations = {
           { title: "우울", body: "우울 유사 표현형을 보이는 마우스 모델에서 신경세포 구조를 연구했습니다.", status: "마우스 모델 · 논문" },
           { title: "인지기능", body: "마우스 모델에서 아커만시아와 인지기능의 관계를 연구하고 있습니다.", status: "마우스 모델 · 연구 수행 중" }
         ],
+        compare: {
+          title: "두 균주, 두 동물 모델에서 이어진 발견",
+          heads: ["첫 번째 연구", "두 번째 연구"],
+          rows: [
+            { label: "발표", values: ["Gut Microbes · 2025", "Journal of Microbiology · 2026"] },
+            { label: "균주", values: ["m3-2", "H29"] },
+            { label: "동물 모델", values: ["우울 유사 표현형을 보이는 돌연변이 마우스", "만성 스트레스 마우스"] },
+            { label: "관찰 결과", values: ["우울 관련 행동과 신경세포 위축이 완화됨", "스트레스 관련 행동과 신경세포 위축이 완화됨"] },
+            { label: "관련 특허", values: ["등록 10-2835266", "출원 10-2025-0046617"] }
+          ],
+          note: "서로 다른 균주와 서로 다른 모델에서 같은 방향의 결과를 확인했습니다."
+        },
         figureTitle: "아커만시아는 만성 스트레스에 의해 위축된 신경세포 구조를 회복합니다.",
         figures: [
           { src: "/images/research/neuron-tracings.png", width: 1463, height: 472, widthPercent: 100, panels: [] as { src: string; width: number; height: number }[], caption: "신경세포의 수상돌기 형태", alt: "신경세포 세 개의 윤곽 그림. 왼쪽부터 대조군, 만성 스트레스, 만성 스트레스와 아커만시아 투여군." },
