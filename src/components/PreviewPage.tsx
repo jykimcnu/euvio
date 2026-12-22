@@ -1,6 +1,6 @@
 "use client";
 
-import { CSSProperties, ReactNode } from "react";
+import { CSSProperties, ReactNode, useState } from "react";
 import Footer from "./Footer";
 import { useLanguage } from "@/app/LanguageContext";
 import { patents } from "@/lib/patents";
@@ -65,6 +65,40 @@ function keepCodesTogether(text: string): ReactNode {
       {word.includes("-") && word.length <= 12 ? <span className="whitespace-nowrap">{word}</span> : word}
     </span>
   ));
+}
+
+/** 메일 프로그램이 없는 방문자도 쓸 수 있도록 이메일 주소를 클립보드에 복사합니다. */
+function CopyButton({ text, label, copiedLabel }: { text: string; label: string; copiedLabel: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // 클립보드 API를 쓸 수 없는 환경(구형 브라우저 등)을 위한 대체 방법
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-live="polite"
+      className="rounded-md border border-white bg-white px-4 py-2 text-sm font-bold text-black transition hover:bg-white/85 sm:text-base"
+    >
+      {copied ? copiedLabel : label}
+    </button>
+  );
 }
 
 function More({ label, children }: { label: string; children: ReactNode }) {
@@ -934,7 +968,10 @@ export default function PreviewPage() {
             >
               {t.contact.email}
             </a>
-            <div className="mt-7 flex flex-wrap gap-2">
+            <div className="mt-5">
+              <CopyButton text={t.contact.email} label={t.contact.copyLabel} copiedLabel={t.contact.copiedLabel} />
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
               {t.partnership.tracks.map((track) => (
                 <a
                   key={track.key}

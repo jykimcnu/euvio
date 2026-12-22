@@ -355,6 +355,8 @@ export const translations = {
       headquarters: "Room 609, Biological Sciences Bldg. (N11), Chungnam National University, 99 Daehak-ro, Yuseong-gu, Daejeon 34134, Republic of Korea",
       email: "euvio@euvio.co.kr",
       emailLabel: "Email",
+      copyLabel: "Copy address",
+      copiedLabel: "Copied",
       addressLabel: "Headquarters",
       form: {
         title: "Partnership & Research Inquiries",
@@ -834,6 +836,8 @@ export const translations = {
       headquarters: "(34134) 대전광역시 유성구 대학로 99, 충남대학교 생명과학동(N11) 609호",
       email: "euvio@euvio.co.kr",
       emailLabel: "이메일",
+      copyLabel: "주소 복사",
+      copiedLabel: "복사되었습니다",
       addressLabel: "본사",
       form: {
         title: "협력 및 연구 문의",
